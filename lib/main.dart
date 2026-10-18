@@ -8,6 +8,7 @@ import 'features/portfolio/models/project_model.dart';
 import 'features/about/screens/about_screen.dart';
 import 'features/about/screens/skills_screen.dart';
 import 'features/about/screens/experience_screen.dart';
+import 'features/resume/screens/resume_screen.dart';
 
 import 'core/theme/theme_manager.dart';
 import 'core/widgets/interactive_cursor.dart';
@@ -15,6 +16,7 @@ import 'core/widgets/interactive_cursor.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
+  await ThemeManager.init();
 
   runApp(
     EasyLocalization(
@@ -23,6 +25,7 @@ void main() async {
       assetLoader: const RootBundleAssetLoader(),
       fallbackLocale: const Locale('en'),
       startLocale: const Locale('en'),
+      useOnlyLangCode: true,
       child: const MyApp(),
     ),
   );
@@ -87,6 +90,9 @@ class MyApp extends StatelessWidget {
                 break;
               case '/experience':
                 page = const ExperienceScreen();
+                break;
+              case '/resume':
+                page = const ResumeScreen();
                 break;
               default:
                 page = const HomeScreen();

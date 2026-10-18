@@ -26,7 +26,9 @@ class AppColors {
       Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black87;
 
   static Color textSecondary(BuildContext context) => 
-      Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.grey;
+      Theme.of(context).brightness == Brightness.dark
+          ? Colors.white70
+          : const Color(0xFF475569);
 
   static Color divider(BuildContext context) => 
       Theme.of(context).brightness == Brightness.dark ? Colors.white24 : Colors.black12;

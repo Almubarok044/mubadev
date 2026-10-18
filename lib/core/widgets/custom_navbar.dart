@@ -24,7 +24,7 @@ class CustomNavbar extends StatelessWidget {
     } else if (title == 'Proyek') {
       routeName = '/work';
     } else if (title == 'Resume') {
-      routeName = '/';
+      routeName = '/resume';
     }
 
     Navigator.pushReplacementNamed(context, routeName);
@@ -99,7 +99,7 @@ class CustomNavbar extends StatelessWidget {
               context,
               'Resume',
               Icons.insert_drive_file_outlined,
-              'navbar_contact',
+              'navbar_resume',
               isBoxed: true,
             ),
             const SizedBox(width: 12),
@@ -120,11 +120,11 @@ class CustomNavbar extends StatelessWidget {
             const SizedBox(width: 12),
             CursorHideRegion(
               child: InkWell(
-                onTap: () {
+                onTap: () async {
                   if (context.locale.languageCode == 'en') {
-                    context.setLocale(const Locale('id'));
+                    await context.setLocale(const Locale('id'));
                   } else {
-                    context.setLocale(const Locale('en'));
+                    await context.setLocale(const Locale('en'));
                   }
                 },
                 borderRadius: BorderRadius.circular(20),
@@ -257,7 +257,7 @@ class CustomBottomNavbar extends StatelessWidget {
     } else if (title == 'Proyek') {
       routeName = '/work';
     } else if (title == 'Resume') {
-      routeName = '/';
+      routeName = '/resume';
     }
 
     Navigator.pushReplacementNamed(context, routeName);
@@ -268,9 +268,9 @@ class CustomBottomNavbar extends StatelessWidget {
     bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      width: 360,
+      constraints: const BoxConstraints(maxWidth: 380),
       height: 58,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.surface(
           context,
@@ -287,9 +287,11 @@ class CustomBottomNavbar extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
         children: [
           _buildBottomItem(
             context,
@@ -325,7 +327,7 @@ class CustomBottomNavbar extends StatelessWidget {
             context,
             'Resume',
             Icons.insert_drive_file_outlined,
-            'navbar_contact',
+            'navbar_resume',
           ),
           Container(
             height: 18,
@@ -351,11 +353,11 @@ class CustomBottomNavbar extends StatelessWidget {
           ),
           CursorHideRegion(
             child: InkWell(
-              onTap: () {
+              onTap: () async {
                 if (context.locale.languageCode == 'en') {
-                  context.setLocale(const Locale('id'));
+                  await context.setLocale(const Locale('id'));
                 } else {
-                  context.setLocale(const Locale('en'));
+                  await context.setLocale(const Locale('en'));
                 }
               },
               borderRadius: BorderRadius.circular(16),
@@ -377,8 +379,9 @@ class CustomBottomNavbar extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildBottomItem(
     BuildContext context,

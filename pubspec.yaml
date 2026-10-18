@@ -38,6 +38,9 @@ dependencies:
   url_launcher: ^6.3.2
   font_awesome_flutter: ^11.0.0
   easy_localization: ^3.0.8
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
@@ -104,10 +107,11 @@ flutter:
     - assets/images/invoice.png
     - assets/images/welding.png
     - assets/images/me.png
-    - assets/images/mirrorselfie.jpg
     - assets/translations/
     - assets/mockup/icemambomockup.png
     - assets/mockup/weldingmockup.png
+    - assets/mockup/hidroponikmockup.jpg
+    - assets/mockup/invoicemockup.jpg
     - assets/icon/github.svg
     - assets/icon/instagram.svg
     - assets/icon/linkedin.svg

@@ -1,32 +1,68 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:mubadev/features/portfolio/models/project_model.dart';
 import 'package:mubadev/features/portfolio/screens/project_detail_screen.dart';
+
+import 'test_helper.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('each project has a valid live demo URL', () {
-    for (final project in ProjectModel.projects) {
-      expect(project.demoUrl, isNotEmpty);
+  setUpAll(() async {
+    await setupLocalizationForTesting();
+  });
 
-      final uri = Uri.tryParse(project.demoUrl);
-      expect(uri, isNotNull);
-      expect(uri!.hasScheme, isTrue);
-      expect(uri.scheme, anyOf('http', 'https'));
-      expect(uri.host, isNotEmpty);
+  test('each project has a valid live demo URL and complete metadata', () {
+    for (final project in ProjectModel.projects) {
+      expect(project.id, isNotEmpty);
+      expect(project.title, isNotEmpty);
+      expect(project.demoUrl, isNotEmpty);
+      expect(project.hasValidDemoUrl, isTrue);
+      expect(project.duration, isNot('-'));
+      expect(project.teamRole, isNot('-'));
+      expect(project.status, isNot('-'));
+      expect(project.year, isNotEmpty);
+      expect(project.country, isNotEmpty);
     }
   });
 
-  testWidgets('project detail screen shows live demo button', (tester) async {
+  testWidgets(
+    'project detail screen shows translated live demo button and metadata in English',
+    (tester) async {
+      final project = ProjectModel.projects.first;
+
+      tester.view.physicalSize = const Size(1440, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+      addTearDown(() => tester.view.resetDevicePixelRatio());
+
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          createLocalizedTestWidget(
+            child: ProjectDetailScreen(project: project),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pump();
+        await tester.pumpAndSettle();
+
+        // Verify translated elements in English
+        expect(find.text('Live Demo'), findsOneWidget);
+        expect(find.text('Final Project'), findsOneWidget);
+        expect(find.text('Project Overview'), findsOneWidget);
+        expect(find.text('Information'), findsOneWidget);
+        expect(find.text('Duration'), findsOneWidget);
+        expect(find.text('Team & Role'), findsOneWidget);
+        expect(find.text('Status'), findsOneWidget);
+        expect(find.text('IoT & Mobile Researcher'), findsOneWidget);
+        expect(find.text('Completed'), findsOneWidget);
+      });
+    },
+  );
+
+  testWidgets('project detail screen shows translated metadata in Indonesian', (
+    tester,
+  ) async {
     final project = ProjectModel.projects.first;
 
     tester.view.physicalSize = const Size(1440, 1200);
@@ -34,12 +70,25 @@ void main() {
     addTearDown(() => tester.view.resetPhysicalSize());
     addTearDown(() => tester.view.resetDevicePixelRatio());
 
-    await tester.pumpWidget(
-      MaterialApp(home: ProjectDetailScreen(project: project)),
-    );
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        createLocalizedTestWidget(
+          child: ProjectDetailScreen(project: project),
+          locale: const Locale('id'),
+        ),
+      );
+      await tester.pump();
+      await tester.pumpAndSettle();
 
-    await tester.pumpAndSettle();
-
-    expect(find.text('detail_live_demo'), findsOneWidget);
+      // Verify translated elements in Indonesian
+      expect(find.text('Live Demo'), findsOneWidget);
+      expect(find.text('Proyek Tugas Akhir'), findsOneWidget);
+      expect(find.text('Informasi'), findsOneWidget);
+      expect(find.text('Durasi'), findsOneWidget);
+      expect(find.text('Tim & Peran'), findsOneWidget);
+      expect(find.text('Status'), findsOneWidget);
+      expect(find.text('Peneliti IoT & Mobile'), findsOneWidget);
+      expect(find.text('Selesai'), findsOneWidget);
+    });
   });
 }

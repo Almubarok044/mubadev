@@ -179,7 +179,7 @@ class PageLayout extends StatelessWidget {
                 top: false,
                 child: Center(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 420),
                       child: CustomBottomNavbar(activeMenu: activeMenu),

@@ -198,7 +198,7 @@ class _HoverPortfolioCardState extends State<HoverPortfolioCard> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${widget.project.category.tr()}  |  2025 - ${'country_indonesia'.tr()}',
+                      '${widget.project.category.tr()}  |  ${widget.project.year} - ${widget.project.country.tr()}',
                       style: TextStyle(
                         color: AppColors.textSecondary(context),
                         fontSize: 13,

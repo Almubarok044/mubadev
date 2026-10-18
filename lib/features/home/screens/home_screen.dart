@@ -285,7 +285,7 @@ class _HoverProjectCardState extends State<HoverProjectCard> {
               children: [
                 Expanded(
                   child: ProjectImage(
-                    imageAsset: widget.project.imageAsset,
+                    imageAsset: widget.project.thumbnailAsset,
                     title: widget.project.title,
                     category: widget.project.category.tr(),
                     borderRadius: BorderRadius.circular(14),

@@ -13,47 +13,43 @@ class ResponsiveLayout extends StatelessWidget {
   });
 
   // ============================================================
-  // BREAKPOINT
+  // BREAKPOINT (BERDASARKAN VIEWPORT WIDTH)
   // ============================================================
 
   static bool isMobile(BuildContext context) {
-    return MediaQuery.of(context).size.shortestSide < 650;
+    return MediaQuery.sizeOf(context).width < 768;
   }
 
   static bool isTablet(BuildContext context) {
-    final shortestSide = MediaQuery.of(context).size.shortestSide;
-
-    return shortestSide >= 650 && shortestSide < 1100;
+    final width = MediaQuery.sizeOf(context).width;
+    return width >= 768 && width < 1024;
   }
 
   static bool isDesktop(BuildContext context) {
-    return MediaQuery.of(context).size.shortestSide >= 1100;
+    return MediaQuery.sizeOf(context).width >= 1024;
   }
 
   @override
   Widget build(BuildContext context) {
-    final shortestSide = MediaQuery.of(context).size.shortestSide;
+    final width = MediaQuery.sizeOf(context).width;
 
     // ============================================================
-    // MOBILE
+    // MOBILE (< 768px)
     // ============================================================
-
-    if (shortestSide < 650) {
+    if (width < 768) {
       return mobile;
     }
 
     // ============================================================
-    // TABLET
+    // TABLET (768px - 1023px)
     // ============================================================
-
-    if (shortestSide < 1100) {
+    if (width < 1024) {
       return tablet ?? desktop;
     }
 
     // ============================================================
-    // DESKTOP
+    // DESKTOP (>= 1024px, termasuk Laptop 1366x768 & Desktop 1080p)
     // ============================================================
-
     return desktop;
   }
 }

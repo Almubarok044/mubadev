@@ -14,6 +14,8 @@ class ProjectModel {
   final String duration;
   final String teamRole;
   final String status;
+  final String year;
+  final String country;
 
   const ProjectModel({
     required this.id,
@@ -22,14 +24,16 @@ class ProjectModel {
     required this.category,
     required this.shortDescription,
     required this.fullDescription,
-    required this.thumbnailAsset, // <-- TAMBAHKAN DI CONSTRUCTOR
+    required this.thumbnailAsset,
     required this.imageAsset,
     required this.demoUrl,
     required this.technologies,
     this.features = const [],
-    this.duration = '-',
-    this.teamRole = '-',
-    this.status = '-',
+    this.duration = 'proj_info_not_specified',
+    this.teamRole = 'proj_info_not_specified',
+    this.status = 'proj_info_not_specified',
+    this.year = '2025',
+    this.country = 'country_indonesia',
   });
 
   bool get hasValidDemoUrl {
@@ -48,7 +52,7 @@ class ProjectModel {
       category: 'proj_cat_final',
       shortDescription: 'proj_hidroponik_short_desc',
       fullDescription: 'proj_hidroponik_full_desc',
-      thumbnailAsset: 'assets/images/hidroponik.png',
+      thumbnailAsset: 'assets/mockup/hidroponikmockup.jpg',
       imageAsset: 'assets/images/hidroponik.png',
       demoUrl: 'https://skripsihidroponik-with-iot.web.app/',
       technologies: ['Flutter', 'IoT', 'Firebase', 'ESP32 / Sensors', 'Dart'],
@@ -57,6 +61,11 @@ class ProjectModel {
         'proj_hidroponik_feat_2',
         'proj_hidroponik_feat_3',
       ],
+      duration: 'proj_hidroponik_duration',
+      teamRole: 'proj_hidroponik_role',
+      status: 'proj_status_completed',
+      year: '2024 - 2026',
+      country: 'country_indonesia',
     ),
     ProjectModel(
       id: 'invoice-sales-system',
@@ -65,7 +74,7 @@ class ProjectModel {
       category: 'proj_cat_internship',
       shortDescription: 'proj_invoice_short_desc',
       fullDescription: 'proj_invoice_full_desc',
-      thumbnailAsset: 'assets/images/invoice.png',
+      thumbnailAsset: 'assets/mockup/invoicemockup.jpg',
       imageAsset: 'assets/images/invoice.png',
       demoUrl: 'https://penjualanberbasisfaktur.web.app/',
       technologies: [
@@ -80,6 +89,11 @@ class ProjectModel {
         'proj_invoice_feat_2',
         'proj_invoice_feat_3',
       ],
+      duration: 'proj_invoice_duration',
+      teamRole: 'proj_invoice_role',
+      status: 'proj_status_completed',
+      year: '2023',
+      country: 'country_indonesia',
     ),
     ProjectModel(
       id: 'welding-workshop',
@@ -102,6 +116,11 @@ class ProjectModel {
         'proj_welding_feat_2',
         'proj_welding_feat_3',
       ],
+      duration: 'proj_welding_duration',
+      teamRole: 'proj_welding_role',
+      status: 'proj_status_live',
+      year: '2025',
+      country: 'country_indonesia',
     ),
     ProjectModel(
       id: 'ice-mambo-lasmi',
@@ -124,6 +143,11 @@ class ProjectModel {
         'proj_icemambo_feat_2',
         'proj_icemambo_feat_3',
       ],
+      duration: 'proj_icemambo_duration',
+      teamRole: 'proj_icemambo_role',
+      status: 'proj_status_live',
+      year: '2025',
+      country: 'country_indonesia',
     ),
   ];
 }

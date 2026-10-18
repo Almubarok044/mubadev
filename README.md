@@ -1,34 +1,39 @@
-```markdown
-# 👨‍💻 Mubadev
+# 👨‍💻 Mubadev Portfolio
 
-Portfolio website dan aplikasi personal berbasis **Flutter** 🚀 yang menampilkan profil, proyek, keahlian, pengalaman, serta kontak. Aplikasi ini dirancang sebagai *landing page* personal yang responsif dan multi-platform, dilengkapi dengan dukungan tema gelap/terang 🌙/☀️ serta lokalisasi Bahasa Indonesia dan Inggris 🇮🇩/🇬🇧.
+Portfolio website dan aplikasi personal berbasis **Flutter** 🚀 yang menampilkan profil, proyek, keahlian, pengalaman profesional, kontak, serta Curriculum Vitae / Resume interaktif yang dapat diunduh dalam dua bahasa (Indonesia & English).
+
+Aplikasi ini dirancang sebagai platform personal responsif multi-platform (Web, Android, iOS, Desktop) yang dilengkapi dengan tema Gelap/Terang (Dark/Light mode) yang persisten, lokalisasi Bahasa Indonesia 🇮🇩 dan Inggris 🇬🇧, efek kursor interaktif, serta integrasi cetak/ekspor PDF resume standar ATS.
 
 ---
 
 ## 📌 Ringkasan Proyek
 
-Proyek ini dibuat untuk menampilkan identitas dan karya dari **Mohamad Almubarok** sebagai pengembang aplikasi dan *software engineer*. UI utamanya terdiri dari:
+Proyek ini dibuat untuk menampilkan identitas dan karya dari **Mohamad Almubarok** sebagai Mobile & Web Software Engineer. UI utamanya terdiri dari:
 
-- 🏠 **Halaman Beranda / Hero Section**
-- 👤 **Halaman Tentang Saya**
-- ⚡ **Halaman Keahlian**
-- 📂 **Halaman Proyek / Portofolio**
-- 🔍 **Halaman Detail Proyek**
-- 📬 **Halaman Kontak**
+- 🏠 **Halaman Beranda (Hero Section)**: Perkenalan, highlight proyek dengan preview mockup, dan navigasi cepat.
+- 👤 **Halaman Tentang Saya**: Profil mendalam, visi rekayasa perangkat lunak, dan latar belakang personal.
+- ⚡ **Halaman Keahlian**: Visualisasi keahlian teknologi dengan animasi *marquee* dan kategori tech-stack.
+- 💼 **Halaman Pengalaman**: Timeline perjalanan profesional (Proyek Tugas Akhir IoT, Magang IT, Solusi Digital UMKM & Klien).
+- 📂 **Halaman Portofolio**: Showcase proyek interaktif dengan kartu thumbnail mockup, tahun, dan negara.
+- 🔍 **Halaman Detail Proyek**: Studi kasus proyek lengkap, tautan Live Demo, fitur utama, teknologi, serta kartu informasi metadata (Durasi, Tim & Peran, Status).
+- 📄 **Halaman Resume & CV**: Pratinjau CV profesional bilingual dengan fitur unduh langsung PDF (ID/EN) dan pratinjau cetak.
+- 📬 **Halaman Kontak**: Saluran komunikasi langsung via form dan tautan media sosial / profesional.
 
-📱💻 Aplikasi ini dapat dijalankan di berbagai platform supported Flutter seperti **Android, iOS, Web, Linux, macOS, dan Windows**.
+📱💻 **Dukungan Platform**: Web, Android, iOS, Linux, macOS, dan Windows.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Teknologi dan Dependensi
 
-- 💙 **Flutter** (Cross-platform Framework)
-- 🎯 **Dart** (Programming Language)
-- 🎨 **Material 3** (Design System)
-- 🌐 **easy_localization** (Internationalization)
-- 🖼️ **flutter_svg** (SVG Support)
-- 🔗 **url_launcher** (External Links Launcher)
-- 🎨 **font_awesome_flutter** (Icon Pack)
+- 💙 **Flutter SDK** (Cross-platform Framework)
+- 🎯 **Dart** (Object-Oriented Language)
+- 🎨 **Material 3 Design** dengan adaptasi responsif mobile/desktop
+- 🌐 **easy_localization**: Manajemen multi-bahasa (ID/EN) real-time dengan persistensi lokal
+- 💾 **shared_preferences**: Penyimpanan persisten untuk preferensi tema dan bahasa
+- 📄 **pdf & printing**: Pembuatan dokumen PDF resume secara dinamis dan pratinjau cetak
+- 🖼️ **flutter_svg**: Rendering aset ikon berbasis vektor SVG
+- 🔗 **url_launcher**: Pembuka tautan eksternal (Live Demo, GitHub, LinkedIn, WhatsApp)
+- 🎨 **font_awesome_flutter**: Ikon UI komplementer
 
 ---
 
@@ -43,257 +48,106 @@ mubadev/
 ├── 🪟 windows/
 ├── 🌐 web/
 ├── 📦 assets/
-│   ├── 🎨 icon/
-│   ├── 🖼️ images/
-│   └── 🌐 translations/
+│   ├── 🎨 icon/             # Ikon tech-stack, SVG, dan logo brand
+│   ├── 🖼️ images/           # Tangkapan layar proyek resolusi tinggi
+│   ├── 📱 mockup/           # Thumbnail mockup perangkat untuk showcase
+│   └── 🌐 translations/     # Kamus translasi ID dan EN
 ├── 🧠 lib/
 │   ├── ⚙️ core/
-│   │   ├── 🎨 constants/
-│   │   ├── 🎭 theme/
-│   │   └── 🧩 widgets/
+│   │   ├── 🎨 constants/    # Konstanta aplikasi
+│   │   ├── 🎭 theme/        # AppColors (WCAG compliant) & ThemeManager persisten
+│   │   └── 🧩 widgets/      # PageLayout, CustomNavbar, CustomFooter, ResponsiveLayout, dll.
 │   ├── 🍱 features/
-│   │   ├── 👤 about/
-│   │   ├── 📬 contact/
-│   │   ├── 🏠 home/
-│   │   └── 📂 portfolio/
-│   └── 🏁 main.dart
-├── 📋 analysis_options.yaml
-├── 📦 pubspec.yaml
-├── 📜 README.md
-└── 🧪 test/
-
+│   │   ├── 👤 about/        # AboutScreen, SkillsScreen, ExperienceScreen
+│   │   ├── 📬 contact/      # ContactScreen
+│   │   ├── 🏠 home/         # HomeScreen
+│   │   ├── 📂 portfolio/    # PortfolioScreen, ProjectDetailScreen, ProjectModel
+│   │   └── 📄 resume/       # ResumeScreen, ResumeData, PdfResumeService
+│   └── 🏁 main.dart         # Titik masuk aplikasi, inisialisasi & routing
+├── 📋 analysis_options.yaml # Aturan linter Flutter
+├── 📦 pubspec.yaml          # Konfigurasi dependensi dan aset
+└── 🧪 test/                 # Pengujian unit, widget, dan lokalisasi
 ```
 
 ---
 
 ## 🏗️ Arsitektur Aplikasi
 
-### 1. 🏁 Entry Point
+### 1. 🏁 Entry Point & Inisialisasi
+Pada `lib/main.dart`:
+* Memastikan inisialisasi binding Flutter (`WidgetsFlutterBinding.ensureInitialized()`).
+* Menginisialisasi `EasyLocalization` dengan locale default dan fallback.
+* Memuat preferensi tema pengguna melalui `ThemeManager.init()`.
+* Mendaftarkan seluruh rute halaman melalui `onGenerateRoute`.
+* Membungkus aplikasi dengan `InteractiveCursor` untuk kenyamanan navigasi desktop.
 
-Aplikasi dimulai dari `lib/main.dart`. Pada file ini dilakukan:
+### 2. 🎭 Tema & Aksesibilitas
+* **Kontras Warna WCAG**: Teks sekunder pada mode terang menggunakan Slate-600 (`#475569`) yang memberikan rasio kontras > 7:1 (memenuhi standar WCAG AAA).
+* **Persistensi Tema**: Mode Gelap/Terang disimpan ke `SharedPreferences` sehingga tetap bertahan setelah halaman dimuat ulang.
 
-* 🌐 Inisialisasi `EasyLocalization`
-* 🗺️ Menetapkan *locale* default dan yang didukung
-* 🎨 Menyiapkan `ThemeManager`
-* 🛣️ Mengatur *route generator* untuk navigasi antar halaman
-* 🖱️ Menambahkan `InteractiveCursor` sebagai *wrapping* global untuk efek kursor interaktif
-
-### 2. 🎭 Theme dan Styling
-
-Folder `lib/core/theme/` berisi konfigurasi tampilan aplikasi:
-
-* 🎨 `app_colors.dart`: Definisi warna utama, *gradient*, dan *helper* warna berdasarkan tema
-* 🌗 `theme_manager.dart`: Pengelola mode gelap/terang dengan `ValueNotifier<ThemeMode>`
-
-### 3. 🧩 Layout Umum
-
-Folder `lib/core/widgets/` berisi komponen reusable:
-
-* 📐 `page_layout.dart`: Layout utama dengan navbar, latar belakang grid, dan footer
-* 🧭 `custom_navbar.dart`: Navigasi utama serta tombol *toggle* tema dan bahasa
-* 🦶 `custom_footer.dart`: Footer dengan tautan media sosial
-* 🖱️ `interactive_cursor.dart`: Efek kursor custom dan region khusus
-* 📱 `responsive_layout.dart`: Helper layout responsif
-* 📜 `infinite_marquee.dart`: Komponen *marquee* untuk animasi tampilan keahlian
-
-### 4. 🍱 Feature-based Structure
-
-Setiap fitur dipisah berdasarkan domain:
-
-* 🏠 `features/home`: Beranda / *hero section* dan *project highlight*
-* 👤 `features/about`: Halaman tentang, *skills*, dan *experience*
-* 📂 `features/portfolio`: Daftar proyek dan detail proyek
-* 📬 `features/contact`: Form kontak dan info kontak
+### 3. 📱 Responsivitas Layout
+* **Breakpoint Desktop**: Menggunakan lebar viewport (`>= 1024 px` untuk desktop, `768–1023 px` untuk tablet, `< 768 px` untuk mobile) sehingga layar laptop 1366×768 dan monitor Full HD 1920×1080 terdeteksi dengan tepat.
+* **Bottom Navbar Mobile**: Disesuaikan dengan batas lebar maksimal dan *scale down* otomatis sehingga bebas dari error layout overflow pada layar sempit 320–360 px.
 
 ---
 
-## ✨ Fitur Utama
+## 🛣️ Rute Navigasi
 
-* 🏠 **Halaman Beranda**
-* Hero text dengan nama dan tagline
-* Tombol navigasi ke proyek dan kontak
-* *Project highlight card*
-* Desain modern dengan efek hover & custom cursor
-
-
-* 📂 **Halaman Portofolio**
-* Daftar proyek dalam bentuk *grid*
-* Navigasi menuju detail proyek
-* Informasi kategori, teknologi, dan deskripsi singkat
-
-
-* 🔍 **Halaman Detail Proyek**
-* Preview gambar proyek
-* Deskripsi latar belakang & fitur utama
-* Stack teknologi yang dipakai
-
-
-* 👤 **Halaman Tentang**
-* Profil singkat dan deskripsi diri
-* Layout responsif untuk mobile & desktop
-
-
-* ⚡ **Halaman Keahlian**
-* *Skill card* dengan animasi marquee
-* Menampilkan stack teknologi dan *tools*
-
-
-* 📬 **Halaman Kontak**
-* Form pesan & info kontak
-* Tombol tautan media sosial
-
-
-* 💡 **Fitur Tambahan**
-* 🌗 Dark mode / Light mode
-* 🌐 Dukungan dua bahasa: Indonesia 🇮🇩 dan Inggris 🇬🇧
-* 📱 Layout responsif untuk berbagai ukuran layar
-* ✨ Efek hover dan animasi mikro untuk UI dinamis
-
-
-
----
-
-## 🛣️ Routing
-
-Aplikasi menggunakan `onGenerateRoute` di `lib/main.dart` dengan *route* sebagai berikut:
-
-| Route | Halaman / Screen | Deskripsi |
-| --- | --- | --- |
-| `/` | 🏠 `HomeScreen` | Halaman Utama / Hero |
-| `/work` | 📂 `PortfolioScreen` | Daftar Portofolio |
-| `/project_detail` | 🔍 `ProjectDetailScreen` | Detail Informasi Proyek |
-| `/about` | 👤 `AboutScreen` | Profil & Deskripsi |
-| `/skills` | ⚡ `SkillsScreen` | Daftar Keahlian |
-| `/experience` | 💼 `ExperienceScreen` | Pengalaman Kerja |
-| `/contact` | 📬 `ContactScreen` | Form & Informasi Kontak |
+| Route | Layar / Screen | Deskripsi |
+| :--- | :--- | :--- |
+| `/` | 🏠 `HomeScreen` | Halaman Utama / Hero Showcase |
+| `/work` | 📂 `PortfolioScreen` | Portofolio Proyek |
+| `/project_detail` | 🔍 `ProjectDetailScreen` | Detail Studi Kasus Proyek |
+| `/about` | 👤 `AboutScreen` | Profil & Latar Belakang |
+| `/skills` | ⚡ `SkillsScreen` | Penguasaan Keahlian & Teknologi |
+| `/experience` | 💼 `ExperienceScreen` | Riwayat Pengalaman Profesional |
+| `/resume` | 📄 `ResumeScreen` | Curriculum Vitae & Unduh PDF ATS |
+| `/contact` | 📬 `ContactScreen` | Kontak & Kolaborasi |
 
 ---
 
 ## 📊 Data Proyek
 
-Data proyek tersimpan secara terstruktur di `lib/features/portfolio/models/project_model.dart`.
+Data proyek dikelola di `lib/features/portfolio/models/project_model.dart` dengan metadata faktual:
 
-Contoh beberapa proyek sampel:
-
-* 🌿 **Hidroponik App**
-* 🧾 **Invoice-Based Sales System**
-* 🛠️ **Welding Workshop**
-* 🍦 **Ice Mambo Lasmi**
-
-Setiap data model memuat:
-
-`id` • `title` • `subtitle` • `category` • `shortDescription` • `fullDescription` • `imageAsset` • `technologies` • `features`
+1. 🌿 **Hidroponik App** (Tugas Akhir Skripsi / IoT & Mobile Researcher, 2024–2026, Status: Selesai)
+2. 🧾 **Invoice-Based Sales System** (Magang PT Ricky Putra Globalindo, Tbk / IT Intern, Sep 2023, Status: Selesai)
+3. 🛠️ **Welding Workshop - Bengkel Las 999** (Freelance Web Developer, 2025, Status: Live / Produksi)
+4. 🍦 **Ice Mambo Lasmi** (Freelance Mobile & UI Designer, 2025, Status: Live / Produksi)
 
 ---
 
-## 🌐 Localization
+## 🚀 Menjalankan Aplikasi
 
-File terjemahan tersimpan pada folder `assets/translations/`:
-
-* 🇬🇧 `en.json` (English)
-* 🇮🇩 `id.json` (Bahasa Indonesia)
-
-Pengelolaan bahasa menggunakan paket `easy_localization` ⚡ untuk pergantian bahasa secara *real-time*.
-
----
-
-## 🚀 Setup dan Menjalankan Aplikasi
-
-### 1. ⚙️ Prasyarat
-
-Pastikan Flutter SDK sudah terpasang di sistem Anda.
-
-```bash
-flutter --version
-
-```
-
-### 2. 📥 Install Dependensi
-
-Unduh paket/library yang dibutuhkan:
-
+### 1. 📥 Mengambil Dependensi
 ```bash
 flutter pub get
-
 ```
 
-### 3. ▶️ Jalankan Aplikasi
-
-Jalankan pada *device/emulator* default:
-
+### 2. ▶️ Menjalankan di Mode Development
 ```bash
-flutter run
-
-```
-
-Jalankan khusus di browser (Web):
-
-```bash
+# Jalankan di Google Chrome (Web)
 flutter run -d chrome
 
+# Jalankan di Linux Desktop
+flutter run -d linux
 ```
 
-### 📦 Build Produksi
-
-* **Versi Web:**
+### 3. 🧪 Menjalankan Pengujian
 ```bash
-flutter build web
-
+flutter analyze
+flutter test
 ```
 
-
-* **Versi Android (APK):**
+### 4. 📦 Build Produksi Web
 ```bash
-flutter build apk
-
+flutter build web --release
 ```
 
-
-
 ---
 
-## ⚠️ Catatan Penting
+## 🤝 Lisensi & Kontak
 
-* 🏗️ Sebagian halaman masih merupakan *prototype* atau *placeholder* (misalnya halaman pengalaman/`ExperienceScreen`).
-* 📮 Form kontak pada halaman kontak masih bersifat statis dan belum terhubung ke service backend/email.
-* 🔗 Tautan media sosial dan navigasi dasar sudah siap digunakan dan dapat disesuaikan kembali sesuai kebutuhan *branding*.
-
----
-
-## 🔮 Pengembangan Selanjutnya
-
-Rencana fitur dan peningkatan di masa mendatang:
-
-* 🧱 Backend terintegrasi untuk form kontak
-* 📜 Halaman pengalaman kerja berbasis *interactive timeline*
-* 📰 Integrasi CMS atau API/JSON eksternal untuk data proyek
-* 📈 Integrasi Web Analytics
-* 🔍 Optimasi SEO (Search Engine Optimization) untuk versi Web
-* 🧪 Unit Testing & Widget Testing
-
----
-
-## 🤝 Kontribusi
-
-Proyek ini dibuat untuk kebutuhan portofolio dan *personal branding*. Jika ingin menyesuaikan konten:
-
-* 📱 `lib/features/...` → Modifikasi layar dan komponen UI
-* 🌐 `assets/translations/*.json` → Edit teks/label terjemahan
-* 📊 `lib/features/portfolio/models/project_model.dart` → Edit daftar proyek
-* 🎨 `lib/core/theme/app_colors.dart` → Ubah skema warna *brand*
-
----
-
-## 📜 Lisensi
-
-Proyek ini bersifat **Internal / Personal**. Lisensi publik belum ditentukan.
-
----
-
-## ℹ️ Informasi Tambahan
-
-Aplikasi ini dibangun dengan fokus utama pada **presensi digital** dan **personal branding**. Menggunakan arsitektur yang modular, proyek ini sangat mudah dikembangkan, di-maintain, dan ditambah dengan fitur-fitur baru di masa depan! ✨
-
-```
-
-```
+Dibuat dengan dedikasi oleh **Mohamad Almubarok**.
+- Email: almubarok.dev@gmail.com
+- GitHub: [Almubarok044](https://github.com/Almubarok044)
